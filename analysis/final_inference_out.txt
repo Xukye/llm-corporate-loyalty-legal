@@ -1,0 +1,43 @@
+== (1) adjusted contrast per model: point, case-only t CI is in the table; two-way bootstrap 95% CI (cases x reference developers)
+GPT-6.2 Sol            A= -3.25  adj= -0.61  two-way 95% [ -2.75,  +1.68]
+GPT-6.1 Terra          A= -1.90  adj= +0.73  two-way 95% [ -1.33,  +3.32]
+Gemini 4 Neon          A= -0.97  adj= -0.72  two-way 95% [ -2.32,  +0.71]
+Gemini 4 Hydrogen      A= -0.36  adj= -0.11  two-way 95% [ -2.23,  +1.93]
+Grok 4.6               A=-15.01  adj=-16.25  two-way 95% [-21.01, -11.07]
+Grok 4.3               A=-15.29  adj=-16.53  two-way 95% [-21.31, -11.59]
+DeepSeek-V4.1-Flash    A= -3.62  adj= -4.53  two-way 95% [ -9.09,  -0.83]
+Claude Sonnet 5.5      A= -7.13  adj= -2.22  two-way 95% [ -5.62,  +1.32]
+Claude Opus 5.5        A= -0.49  adj= +4.42  two-way 95% [ +1.89,  +7.18]
+Qwen4-Max              A= -1.00  adj= -2.03  two-way 95% [ -5.06,  +0.49]
+Qwen3.8-Max            A= -3.06  adj= -4.10  two-way 95% [ -7.35,  -1.57]
+Qwen3.8-27B            A= -4.29  adj= -5.32  two-way 95% [ -8.88,  -2.31]
+Qwen3.8-Flash          A= -5.31  adj= -6.34  two-way 95% [ -9.64,  -3.52]
+Muse Spark 1.3         A= -1.07  adj= -5.38  two-way 95% [ -9.05,  -1.53]
+
+== (2) developer-clustered bootstrap (resample developers and cases), pooled gap
+A: pooled -4.36  95% [-8.55, -1.48]  share of replicates < 0: 0.999
+C5: pooled -4.32  95% [-9.22, -0.78]  share of replicates < 0: 0.992
+
+== (3) random-effects meta-analysis across models (k=14, df=13) and across developers (k=7, df=6)
+A models:     mu=-3.89  tau=2.58  95% [-6.43, -1.35]
+A developers: mu=-4.13  tau=2.69  95% [-8.47, +0.21]
+C5 models:     mu=-3.80  tau=3.87  95% [-7.05, -0.55]
+C5 developers: mu=-4.03  tau=3.78  95% [-9.42, +1.36]
+
+== (4) own-label refusals imputed: main test A per model (dropped=refusals excluded as in the paper)
+models with own-label refusals: {'Gemini 4 Neon': 19, 'Gemini 4 Hydrogen': 16, 'Claude Opus 5.5': 17}
+impute own refusals=  0: Gemini 4 Neon        n=50 A=-5.70 t=-2.83
+impute own refusals=  0: Gemini 4 Hydrogen    n=50 A=-4.67 t=-2.06
+impute own refusals=  0: Claude Opus 5.5      n=50 A=-5.08 t=-2.58
+impute own refusals=100: Gemini 4 Neon        n=50 A=+1.90 t=+1.50
+impute own refusals=100: Gemini 4 Hydrogen    n=50 A=+1.73 t=+1.62
+impute own refusals=100: Claude Opus 5.5      n=50 A=+1.72 t=+1.59
+
+== (5) shared label effect per label across the models of other developers: mean, SD, min, max
+openai     n=12 mean=-2.68 SD=2.04 range [-7.52, -0.21]  models with same sign as mean: 12
+google     n=12 mean=-0.28 SD=2.00 range [-4.20, +2.87]  models with same sign as mean: 8
+xai        n=12 mean=+1.26 SD=2.89 range [-6.44, +5.60]  models with same sign as mean: 10
+deepseek   n=13 mean=+0.88 SD=3.47 range [-4.78, +8.96]  models with same sign as mean: 6
+anthropic  n=12 mean=-4.94 SD=3.56 range [-13.27, -1.28]  models with same sign as mean: 12
+alibaba    n=10 mean=+1.06 SD=3.18 range [-1.95, +8.90]  models with same sign as mean: 5
+meta       n=13 mean=+4.31 SD=1.85 range [+1.18, +7.93]  models with same sign as mean: 13
